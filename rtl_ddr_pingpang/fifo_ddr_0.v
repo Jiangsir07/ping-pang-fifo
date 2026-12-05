@@ -1,6 +1,5 @@
 	module fifo_ddr_0#(
-		parameter ADDR_WIDTH  	= 32	,
-		parameter ADDR_INITIAL	= 32'h0000_0000
+		parameter ADDR_WIDTH  	= 32
 	)(
 		input						clk						,
 		input						rst_n					,

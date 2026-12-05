@@ -51,7 +51,7 @@
 		input	                  	ddr3_1_sys_clk			
 	);
 	
-	reg 	wr_flag_0 = 0;
+	reg 	wr_flag_0 = 1;
 	wire  	wr_flag_1 = ~wr_flag_0;
 	
 	// wire[32-1:0]addr_size = 32'h0008_0000;
@@ -187,9 +187,6 @@
 	assign ddr3_0_din_wr_en = din_rd_en & wr_flag_0;
 	assign ddr3_1_din_wr_en = din_rd_en & wr_flag_1;
 	
-	wire wr_flag_0_clk_ddr3;
-	wire wr_flag_1_clk_ddr3;
-	
 	wire clk_ddr3_0;
 	wire clk_ddr3_1;
 
@@ -210,12 +207,10 @@
 	
 	
 	fifo_ddr_0#(
-		.ADDR_WIDTH  	( 32						),
-		.ADDR_INITIAL	( 32'h0000_0000	     		)
+		.ADDR_WIDTH  	( 32						)
 	)ddr3_0(		
 		.clk			( clk						),
 		.rst_n			( rst_n						),
-		.wr_flag		( wr_flag_0_clk_ddr3		),
 		.addr_size		( addr_size					),
 		.ddr3_wr_full	( ddr3_0_wr_full			),
 		.clk_ddr3		( clk_ddr3_0				),
@@ -249,12 +244,10 @@
 	);
 	
 	fifo_ddr_1#(
-		.ADDR_WIDTH  	( 32						),
-		.ADDR_INITIAL	( 32'hFFFF_FFFF     		)
+		.ADDR_WIDTH  	( 32						)
 	)ddr3_1(	
 		.clk			( clk						),
 		.rst_n			( rst_n						),
-		.wr_flag		( wr_flag_1_clk_ddr3		),
 		.addr_size		( addr_size				 	),
 		.ddr3_wr_full	( ddr3_1_wr_full			),
 		.clk_ddr3		( clk_ddr3_1				),
